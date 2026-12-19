@@ -1,0 +1,42 @@
+{
+  "name": "The Lexington, London",
+  "independentDemo": true,
+  "source": "https://thelexington.co.uk/pdfs/Lexington%20Tech%20Spec%20v2.92.pdf",
+  "cover": "2.9 February 2025",
+  "checked": "2026-12-19",
+  "availability": "unconfirmed",
+  "page2": {
+    "wedgeMixLimit": 4,
+    "physicalWedgeCount": null,
+    "monitor": "d&b M4",
+    "consoleInputs": 48,
+    "consoleOutputs": 24,
+    "freeChannels": null,
+    "widthUsualMetres": 5,
+    "widthMaxMetres": 7.7,
+    "depthRangeMetres": [
+      3,
+      3.6
+    ],
+    "usableOutline": null
+  },
+  "page3": {
+    "kit": "Sonor AQ1",
+    "artistRequired": [
+      "snare",
+      "cymbals",
+      "pedal"
+    ],
+    "cymbalStands": 3,
+    "ampCandidates": [
+      "Tone Master Deluxe Reverb",
+      "Tone Master Twin Reverb",
+      "Rumble 800 Combo"
+    ],
+    "ampNote": "Fender list, Gibson supplier wording. Verify exact model.",
+    "adminCharge": true,
+    "amount": null,
+    "filming": "advance required",
+    "strobes": "prohibited"
+  }
+}
