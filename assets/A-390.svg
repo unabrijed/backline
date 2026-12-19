@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="1050" viewBox="0 0 390 1050" role="img" aria-labelledby="title desc" font-family="Arial,sans-serif"><title id="title">The Paper Satellites · local stage reference</title><desc id="desc">Audience below. Stage right is on screen left. DC mic Lead  M1 | DR guitar Guitar  M2 | DL bass Bass  M3 | UC drums Drums  M4 | UC drums Shells | UL combo Bass amp | DR micstand Backing mic stand | UR amp Guitar amp | UC person Snare | UC person Pedal | UC person Cymbals</desc><defs>
+<symbol id="drums" viewBox="0 0 32 32">
+ <circle cx="7" cy="8" r="5"/><circle cx="25" cy="8" r="5"/>
+ <circle cx="16" cy="15" r="5"/><circle cx="6" cy="20" r="4"/>
+ <circle cx="26" cy="20" r="4"/><path d="M9 29v-5h14v5zM6 8h2m16 0h2M4 27l4-2m20 2-4-2"/>
+</symbol>
+<symbol id="guitar" viewBox="0 0 32 32">
+ <path d="M22 8l-9 8q-5-4-6 2c-11 4 3 18 7 9q7-2 3-8l8-9 4-2 1-5-5 1zM7 23l4 4"/><circle cx="13" cy="20" r="2"/>
+</symbol>
+<symbol id="bass" viewBox="0 0 32 32">
+ <path d="M11 17L24 4l5-2-1 5-14 13q5 0 7-3-1 7-6 8Q11 34 4 27t3-12l4-4zM7 21l5 5M4 24l4 4"/>
+</symbol>
+<symbol id="amp" viewBox="0 0 32 32">
+ <rect x="2" y="7" width="28" height="19" rx="2"/><path d="M2 13h28M12 7V4h8v3M6 10h1m3 0h1m3 0h1M6 17h20M6 21h20"/>
+</symbol>
+<symbol id="combo" viewBox="0 0 32 32">
+ <rect x="5" y="2" width="22" height="28" rx="2"/><path d="M5 9h22M9 6h1m3 0h1m3 0h1"/><circle cx="16" cy="19" r="7"/><circle cx="16" cy="19" r="2"/>
+</symbol>
+<symbol id="keys" viewBox="0 0 32 32">
+ <rect x="1" y="8" width="30" height="16" rx="1"/><path d="M6 9v14M11 9v14M16 9v14M21 9v14M26 9v14M1 12h30M5 13v4m5-4v4m10-4v4m5-4v4"/>
+</symbol>
+<symbol id="stand" viewBox="0 0 32 32"><path d="M3 6h26M3 26h26M6 6l20 20M6 26L26 6"/></symbol>
+<symbol id="mic" viewBox="0 0 32 32">
+ <circle cx="21" cy="10" r="7"/><path d="M14 11L3 26l3 3 14-12m-4-12 10 10M8 21l3 3"/>
+</symbol>
+<symbol id="micstand" viewBox="0 0 32 32"><path d="M16 29V10L5 5l1-3 11 5-1 3 11 6M7 29l9-6 9 6"/></symbol>
+<symbol id="wedge" viewBox="0 0 32 32"><path d="M6 6h20l4 20H2zM4 20h24M10 11h12M9 15h14"/></symbol>
+<symbol id="di" viewBox="0 0 32 32"><path d="M7 6h18v20H7zM3 13h4M3 19h4m18-3h4M12 12v8h3v-8zM20 12v8"/></symbol>
+<symbol id="sax" viewBox="0 0 32 32"><path d="M3 8l5-4q5-2 6 4l2 14q3 4 6-2l-3-6 10-3-1 10q-3 10-12 8-6-1-6-9L9 9 5 11zM9 13h5m-4 4h5m-5 4h5"/></symbol>
+<symbol id="person" viewBox="0 0 32 32"><circle cx="16" cy="10" r="6"/><path d="M4 28q0-10 12-10t12 10z"/></symbol>
+</defs><rect width="100%" height="100%" fill="#101211"/><text x="8" y="24" font-size="12" fill="#FFC466" text-anchor="start" font-weight="700">BACKLINE     /     THE LEXINGTON     /     R0</text>
+<text x="8" y="60" font-size="26" fill="#F3EDE0" text-anchor="start" font-weight="700">The Paper Satellites</text>
+<text x="8" y="102" font-size="12" fill="#B0B6B5" text-anchor="start" font-weight="700">STAGE RIGHT</text>
+<text x="382" y="102" font-size="12" fill="#B0B6B5" text-anchor="end" font-weight="700">STAGE LEFT</text>
+<text x="195.0" y="102" font-size="11" fill="#B0B6B5" text-anchor="middle" font-weight="400">UPSTAGE</text>
+<rect x="8" y="115" width="374" height="440" fill="#191B1B" stroke="#505653" rx="6"/>
+<path d="M138.9 115L138.9 555" stroke="#383C3B" stroke-dasharray="4 6"/>
+<path d="M8 269.0L382 269.0" stroke="#383C3B" stroke-dasharray="4 6"/>
+<path d="M251.1 115L251.1 555" stroke="#383C3B" stroke-dasharray="4 6"/>
+<path d="M8 401.0L382 401.0" stroke="#383C3B" stroke-dasharray="4 6"/>
+<path d="M13 120l26 -2 -2 6 -24 2z" fill="#FFC466"/>
+<path d="M352 120l26 -2 -2 6 -24 2z" fill="#FFC466"/>
+<text x="82.8" y="150.0" font-size="11" fill="#B0B6B5" text-anchor="middle" font-weight="700">UR</text>
+<use href="#amp" x="66.8" y="158.0" width="32" height="32" fill="none" stroke="#88BEFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="82.8" y="202.0" font-size="12" fill="#88BEFF" text-anchor="middle" font-weight="700">+ Guitar amp</text>
+<text x="195.0" y="150.0" font-size="11" fill="#B0B6B5" text-anchor="middle" font-weight="700">UC</text>
+<use href="#drums" x="179.0" y="158.0" width="32" height="32" fill="none" stroke="#F3EDE0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="195.0" y="202.0" font-size="12" fill="#F3EDE0" text-anchor="middle" font-weight="700">Drums  M4</text>
+<text x="195.0" y="217.0" font-size="11" fill="#84D9A2" text-anchor="middle" font-weight="400">• Shells</text>
+<text x="195.0" y="232.0" font-size="11" fill="#88BEFF" text-anchor="middle" font-weight="400">+ Snare</text>
+<text x="195.0" y="247.0" font-size="11" fill="#88BEFF" text-anchor="middle" font-weight="400">+ Pedal</text>
+<text x="195.0" y="262.0" font-size="11" fill="#88BEFF" text-anchor="middle" font-weight="400">+ Cymbals</text>
+<text x="307.2" y="150.0" font-size="11" fill="#B0B6B5" text-anchor="middle" font-weight="700">UL</text>
+<use href="#combo" x="291.2" y="158.0" width="32" height="32" fill="none" stroke="#84D9A2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="307.2" y="202.0" font-size="12" fill="#84D9A2" text-anchor="middle" font-weight="700">• Bass amp</text>
+<path d="M77.8 335.0L87.8 335.0" stroke="#595E5C"/>
+<path d="M82.8 330.0L82.8 340.0" stroke="#595E5C"/>
+<path d="M190.0 335.0L200.0 335.0" stroke="#595E5C"/>
+<path d="M195.0 330.0L195.0 340.0" stroke="#595E5C"/>
+<path d="M302.2 335.0L312.2 335.0" stroke="#595E5C"/>
+<path d="M307.2 330.0L307.2 340.0" stroke="#595E5C"/>
+<text x="82.8" y="414.0" font-size="11" fill="#B0B6B5" text-anchor="middle" font-weight="700">DR</text>
+<use href="#guitar" x="66.8" y="422.0" width="32" height="32" fill="none" stroke="#F3EDE0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="82.8" y="466.0" font-size="12" fill="#F3EDE0" text-anchor="middle" font-weight="700">Guitar  M2</text>
+<text x="82.8" y="481.0" font-size="11" fill="#FFC466" text-anchor="middle" font-weight="400">? Vox stand</text>
+<text x="195.0" y="414.0" font-size="11" fill="#B0B6B5" text-anchor="middle" font-weight="700">DC</text>
+<use href="#mic" x="179.0" y="422.0" width="32" height="32" fill="none" stroke="#F3EDE0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="195.0" y="466.0" font-size="12" fill="#F3EDE0" text-anchor="middle" font-weight="700">Lead  M1</text>
+<text x="307.2" y="414.0" font-size="11" fill="#B0B6B5" text-anchor="middle" font-weight="700">DL</text>
+<use href="#bass" x="291.2" y="422.0" width="32" height="32" fill="none" stroke="#F3EDE0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="307.2" y="466.0" font-size="12" fill="#F3EDE0" text-anchor="middle" font-weight="700">Bass  M3</text>
+<text x="195.0" y="580" font-size="13" fill="#B0B6B5" text-anchor="middle" font-weight="700">—    AUDIENCE    —</text>
+<text x="8" y="617" font-size="16" fill="#F3EDE0" text-anchor="start" font-weight="700">4 players  /  8 sources  /  4 mixes</text>
+<text x="8" y="655" font-size="15" fill="#84D9A2" text-anchor="start" font-weight="400">•  House request</text>
+<text x="8" y="679" font-size="15" fill="#88BEFF" text-anchor="start" font-weight="400">+  Artist brings</text>
+<text x="8" y="703" font-size="15" fill="#FFC466" text-anchor="start" font-weight="400">?  Check supply or placement</text>
+<text x="8" y="763" font-size="16" fill="#FFC466" text-anchor="start" font-weight="400">A takes the cymbals after the set. The</text>
+<text x="8" y="785" font-size="16" fill="#FFC466" text-anchor="start" font-weight="400">house kit lists stands. Can B bring</text>
+<text x="8" y="807" font-size="16" fill="#FFC466" text-anchor="start" font-weight="400">cymbals?</text>
+<text x="8" y="843" font-size="14" fill="#B0B6B5" text-anchor="start" font-weight="400">The backing vocal follows the guitarist in A</text>
+<text x="8" y="863" font-size="14" fill="#B0B6B5" text-anchor="start" font-weight="400">and the bassist in B. M labels identify mixes.</text>
+<text x="8" y="883" font-size="14" fill="#B0B6B5" text-anchor="start" font-weight="400">Speaker coverage needs review.</text>
+<text x="8" y="919" font-size="14" fill="#B0B6B5" text-anchor="start" font-weight="400">Schematic only. House gear and timing need</text>
+<text x="8" y="939" font-size="14" fill="#B0B6B5" text-anchor="start" font-weight="400">production review.</text>
+<text x="8" y="985" font-size="13" fill="#B0B6B5" text-anchor="start" font-weight="400">Independent Backline demo based on The Lexington&#x27;s</text>
+<text x="8" y="1004" font-size="13" fill="#B0B6B5" text-anchor="start" font-weight="400">published specifications. The acts are fictional.</text>
+<text x="8" y="1023" font-size="13" fill="#B0B6B5" text-anchor="start" font-weight="400">Nothing is sent to the venue.</text></svg>
