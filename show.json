@@ -1,0 +1,358 @@
+{
+  "id": "sample-01",
+  "fictional": true,
+  "revision": 0,
+  "status": "draft",
+  "activeAct": "A",
+  "changeoverTargetMinutes": 15,
+  "zoneKey": "U upstage, C centre, D downstage. Second letter R performer right, C centre, L performer left.",
+  "acts": [
+    {
+      "id": "A",
+      "name": "The Paper Satellites",
+      "performers": [
+        {
+          "id": "A-lead",
+          "zone": "DC",
+          "mix": "A-M1",
+          "monitor": "wedge",
+          "scope": "whole set"
+        },
+        {
+          "id": "A-guitar",
+          "zone": "DR",
+          "mix": "A-M2",
+          "monitor": "wedge",
+          "scope": "whole set"
+        },
+        {
+          "id": "A-bass",
+          "zone": "DL",
+          "mix": "A-M3",
+          "monitor": "wedge",
+          "scope": "whole set"
+        },
+        {
+          "id": "A-drums",
+          "zone": "UC",
+          "mix": "A-M4",
+          "monitor": "wedge",
+          "scope": "whole set"
+        }
+      ],
+      "sources": [
+        {
+          "id": "A-source-lead-vocal",
+          "source": "lead vocal",
+          "performer": "A-lead",
+          "patch": null,
+          "status": "proposed"
+        },
+        {
+          "id": "A-source-guitar-amp-mic",
+          "source": "guitar amp mic",
+          "performer": "A-guitar",
+          "patch": null,
+          "status": "proposed"
+        },
+        {
+          "id": "A-source-backing-vocal",
+          "source": "backing vocal",
+          "performer": "A-guitar",
+          "patch": null,
+          "status": "proposed"
+        },
+        {
+          "id": "A-source-bass-DI",
+          "source": "bass DI",
+          "performer": "A-bass",
+          "patch": null,
+          "status": "proposed"
+        },
+        {
+          "id": "A-source-kick",
+          "source": "kick",
+          "performer": "A-drums",
+          "patch": null,
+          "status": "proposed"
+        },
+        {
+          "id": "A-source-snare",
+          "source": "snare",
+          "performer": "A-drums",
+          "patch": null,
+          "status": "proposed"
+        },
+        {
+          "id": "A-source-overhead-L",
+          "source": "overhead L",
+          "performer": "A-drums",
+          "patch": null,
+          "status": "proposed"
+        },
+        {
+          "id": "A-source-overhead-R",
+          "source": "overhead R",
+          "performer": "A-drums",
+          "patch": null,
+          "status": "proposed"
+        }
+      ],
+      "equipment": [
+        {
+          "id": "A-shells",
+          "owner": "venue",
+          "candidate": "house-AQ1",
+          "zone": "UC",
+          "status": "requested",
+          "sharingApproved": false
+        },
+        {
+          "id": "A-bass-amp",
+          "owner": "venue",
+          "candidate": "house-Rumble",
+          "zone": "UL",
+          "status": "requested",
+          "sharingApproved": false
+        },
+        {
+          "id": "A-backing-stand",
+          "owner": "venue",
+          "candidate": "house-stand-candidate",
+          "zone": "DR",
+          "status": "requested",
+          "sharingApproved": false
+        },
+        {
+          "id": "A-guitar-amp",
+          "owner": "A",
+          "candidate": "A-guitar-amp",
+          "zone": "UR",
+          "status": "artist intends to bring",
+          "sharingApproved": false
+        },
+        {
+          "id": "A-snare",
+          "owner": "A",
+          "candidate": "A-snare",
+          "zone": "UC",
+          "status": "artist intends to bring",
+          "sharingApproved": false
+        },
+        {
+          "id": "A-pedal",
+          "owner": "A",
+          "candidate": "A-pedal",
+          "zone": "UC",
+          "status": "artist intends to bring",
+          "sharingApproved": false
+        },
+        {
+          "id": "A-cymbals",
+          "owner": "A",
+          "candidate": "A-cymbals",
+          "zone": "UC",
+          "status": "artist intends to bring",
+          "sharingApproved": false
+        }
+      ],
+      "notes": "Brings own breakables and guitar amp. No lending permission."
+    },
+    {
+      "id": "B",
+      "name": "After Midnight",
+      "performers": [
+        {
+          "id": "B-lead",
+          "zone": "DC",
+          "mix": "B-M1",
+          "monitor": "wedge",
+          "scope": "whole set"
+        },
+        {
+          "id": "B-guitar",
+          "zone": "DR",
+          "mix": "B-M2",
+          "monitor": "wedge",
+          "scope": "whole set"
+        },
+        {
+          "id": "B-bass",
+          "zone": "DL",
+          "mix": "B-M3",
+          "monitor": "wedge",
+          "scope": "whole set"
+        },
+        {
+          "id": "B-drums",
+          "zone": "UC",
+          "mix": "B-M4",
+          "monitor": "wedge",
+          "scope": "whole set"
+        },
+        {
+          "id": "B-keys",
+          "zone": "CL",
+          "mix": "B-M5",
+          "monitor": "wedge",
+          "scope": "whole set"
+        }
+      ],
+      "sources": [
+        {
+          "id": "B-source-lead-vocal",
+          "source": "lead vocal",
+          "performer": "B-lead",
+          "patch": null,
+          "status": "proposed"
+        },
+        {
+          "id": "B-source-guitar-amp-mic",
+          "source": "guitar amp mic",
+          "performer": "B-guitar",
+          "patch": null,
+          "status": "proposed"
+        },
+        {
+          "id": "B-source-bass-DI",
+          "source": "bass DI",
+          "performer": "B-bass",
+          "patch": null,
+          "status": "proposed"
+        },
+        {
+          "id": "B-source-backing-vocal",
+          "source": "backing vocal",
+          "performer": "B-bass",
+          "patch": null,
+          "status": "proposed"
+        },
+        {
+          "id": "B-source-kick",
+          "source": "kick",
+          "performer": "B-drums",
+          "patch": null,
+          "status": "proposed"
+        },
+        {
+          "id": "B-source-snare",
+          "source": "snare",
+          "performer": "B-drums",
+          "patch": null,
+          "status": "proposed"
+        },
+        {
+          "id": "B-source-overhead-L",
+          "source": "overhead L",
+          "performer": "B-drums",
+          "patch": null,
+          "status": "proposed"
+        },
+        {
+          "id": "B-source-overhead-R",
+          "source": "overhead R",
+          "performer": "B-drums",
+          "patch": null,
+          "status": "proposed"
+        },
+        {
+          "id": "B-source-keys-L",
+          "source": "keys L",
+          "performer": "B-keys",
+          "patch": null,
+          "status": "proposed"
+        },
+        {
+          "id": "B-source-keys-R",
+          "source": "keys R",
+          "performer": "B-keys",
+          "patch": null,
+          "status": "proposed"
+        }
+      ],
+      "equipment": [
+        {
+          "id": "B-shells",
+          "owner": "venue",
+          "candidate": "house-AQ1",
+          "zone": "UC",
+          "status": "requested",
+          "sharingApproved": false
+        },
+        {
+          "id": "B-bass-amp",
+          "owner": "venue",
+          "candidate": "house-Rumble",
+          "zone": "UL",
+          "status": "requested",
+          "sharingApproved": false
+        },
+        {
+          "id": "B-backing-stand",
+          "owner": "venue",
+          "candidate": "house-stand-candidate",
+          "zone": "DL",
+          "status": "requested",
+          "sharingApproved": false
+        },
+        {
+          "id": "B-guitar-amp",
+          "owner": "venue",
+          "candidate": "house-Deluxe",
+          "zone": "UR",
+          "status": "requested",
+          "sharingApproved": false
+        },
+        {
+          "id": "B-snare",
+          "owner": "B",
+          "candidate": "B-snare",
+          "zone": "UC",
+          "status": "artist intends to bring",
+          "sharingApproved": false
+        },
+        {
+          "id": "B-pedal",
+          "owner": "B",
+          "candidate": "B-pedal",
+          "zone": "UC",
+          "status": "artist intends to bring",
+          "sharingApproved": false
+        },
+        {
+          "id": "B-cymbals",
+          "owner": "unknown",
+          "candidate": "B-cymbals",
+          "zone": "UC",
+          "status": "unresolved",
+          "sharingApproved": false
+        },
+        {
+          "id": "B-keyboard",
+          "owner": "B",
+          "candidate": "B-keyboard",
+          "zone": "CL",
+          "status": "artist intends to bring",
+          "sharingApproved": false
+        },
+        {
+          "id": "B-keyboard-stand",
+          "owner": "B",
+          "candidate": "B-keyboard-stand",
+          "zone": "CL",
+          "status": "artist intends to bring",
+          "sharingApproved": false
+        }
+      ],
+      "notes": "Expects house cymbals. Conflict. Ask artist."
+    }
+  ],
+  "guestEdit": {
+    "act": "B",
+    "id": "B-sax",
+    "scope": "last two songs",
+    "connection": null,
+    "monitor": null,
+    "zone": null
+  }
+}
