@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111312">
+  <meta name="robots" content="noindex">
+  <title>Backline — The Lexington · Stage preview</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="stage.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><img src="logo.svg" width="32" height="32" alt="">BACKLINE</div>
+    <div class="venue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>The Lexington <span>London</span></div>
+    <span class="preview">Stage preview</span>
+    <button id="brief"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h5"/></svg>Technical rider</button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="toolbar">
+    <button id="mode">Explore sample show</button>
+    <button id="settings">Show details</button>
+    <button id="undo" disabled>↶ Undo</button>
+    <button id="add">＋ Custom instrument</button>
+  </div>
+  <nav hidden aria-label="Sample show views">
+    <button data-view="A" aria-label="Act A, The Paper Satellites"><b>A</b><span>The Paper Satellites</span></button>
+    <button data-view="X" aria-label="Between sets, 15 minute target"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17l-4-4M21 16H4l4 4"/></svg>Between sets <small>15 min</small></button>
+    <button data-view="B" aria-label="Act B, After Midnight"><b>B</b><span>After Midnight</span></button>
+  </nav>
+  <div class="workspace">
+    <section class="plot">
+      <div class="title"><h1 id="title"></h1><div class="summary"><div id="stats"></div>
+        <button id="layout" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v5m5-5v3m5-3v5"/></svg>Stage size <span></span></button>
+      </div></div>
+      <div id="studio">
+        <div id="views" class="switch" aria-label="Camera views" role="group"></div>
+        <div class="sceneFrame">
+          <div id="scene" tabindex="0" role="group" aria-label="3D stage. Drag empty space or use arrow keys to orbit. Drag items to move. Home resets the view."></div>
+          <div class="cameraActions">
+            <button id="orbit" aria-pressed="false" title="Rotate around the stage">▶ Orbit</button>
+            <button id="resetView" hidden>↺ Reset view</button>
+          </div>
+          <button id="crowd" aria-pressed="true" aria-label="Show crowd">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M6 20v-1a6 6 0 0 1 12 0v1M5 6a3 3 0 0 0 0 6M1 19v-1q0-4 4-4M19 6a3 3 0 0 1 0 6m4 7v-1q0-4-4-4"/></svg>
+            Crowd <span>on</span>
+          </button>
+          <div id="zoom"><button aria-label="Zoom out" data-zoom="0.8">−</button><button aria-label="Reset zoom" data-zoom="0">Fit</button><button aria-label="Zoom in" data-zoom="1.25">+</button></div>
+        </div>
+      </div>
+      <div id="flat">
+      <div id="flatPlan"></div>
+      <div class="directions"><span>Band’s right</span><span>Back of stage</span><span>Band’s left</span></div>
+      <div id="deck" role="group" aria-label="Stage schematic, audience at the bottom"></div>
+      <div class="rail">Audience</div>
+      </div>
+      <div class="hint">Pick a spot to get started.</div>
+      <div id="conflicts" hidden></div>
+      <div id="tools">
+        <div class="switch" id="layers" aria-label="Labels" role="group"></div>
+        <button id="inventory">All items</button>
+      </div>
+      <div id="overview"></div>
+    </section>
+    <aside id="notes" aria-label="Stage tools"></aside>
+  </div>
+  <p class="sr" role="status" id="status"></p>
+</main>
+<footer class="wrap"><span id="disclosure"></span><span>Save your setup in Show details before refreshing.</span></footer>
+<dialog aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button aria-label="Close" id="close">×</button></div><div id="detail"></div></dialog>
+<noscript>Enable JavaScript to explore the sample stage.</noscript>
+</body>
+</html>

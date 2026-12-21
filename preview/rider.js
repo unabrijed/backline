@@ -1,0 +1,149 @@
+import {footprint} from './layout.mjs'
+import {layoutReport,positionName,warnings} from './layoutUI.js'
+import {encode,decode} from './project.mjs'
+import {isPerson,instrumentShapes,presets,totals,places,owner,point,questions,mixes} from './model.mjs'
+const $=id=>document.getElementById(id)
+const esc=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const field=(label,key,value='',placeholder='',type='text')=>`<label>${label}<input id="${key}" type="${type}" maxlength="150" value="${esc(value)}" placeholder="${esc(placeholder)}"></label>`
+const select=(label,key,value,options)=>`<label>${label}<select id="${key}">${Object.entries(options).map(([id,name])=>`<option value="${esc(id)}" ${value===id?'selected':''}>${esc(name)}</option>`).join('')}</select></label>`
+const number=(label,key,value,step=1)=>`<label>${label}<input id="${key}" type="number" min="0" step="${step}" placeholder="Unknown" value="${esc(value)}"></label>`
+const gearKeys=['model','player','substitute','connection','sockets','watts','supply','details']
+const read=keys=>Object.fromEntries(keys.map(k=>[k,$(k).value.trim()]))
+const supplyText='The Lexington lists 13 A backline power at stage right and centre (audience left and centre). Ask production to confirm socket count, distribution and load. Stage left lists monitor console power separately.'
+const source='https://thelexington.co.uk/pdfs/Lexington%20Tech%20Spec%20v2.92.pdf'
+const specs={unknown:'Check with band',required:'Exact model required',equivalent:'Equivalent is OK',preferred:'Ask before substituting'}
+const phantom={unknown:'Check',yes:'Required',no:'No'}
+export function detailFields(item,b){
+  if(isPerson(item))return `${field('What do they want to hear?', 'monitorNote',item.monitorNote,'e.g. More vocals, less bass')}
+    <h3>Sound inputs</h3><p>Add one row per sound sent to the mixing desk. For stereo, add separate left and right rows.</p>
+    <div id="sources"></div><button type="button" id="newSource">＋ Add sound input</button>`
+  const models=presets[item.kind]
+  return `<div class="pair">${select('Used by','player',item.player||'',{'':'Shared or undecided',...Object.fromEntries(b.items.filter(isPerson).map(p=>[p.id,p.name]))})}
+    ${select('Can we use a similar model?','substitute',item.substitute||'unknown',specs)}</div>
+    ${item.kind==='custom'?select('Show on stage as','shape',item.shape,instrumentShapes):''}
+    <h3>Device specifications</h3>
+    ${models?`<div class="preset"><button type="button" id="preset">Use ${models.model} specs</button><a href="${models.url}" target="_blank" rel="noreferrer">Source ↗</a></div>`:''}
+    ${field('Make and model','model',item.model,'Enter the device name')}
+    ${field('Connections and cables','connection',item.connection,'e.g. Two ¼-inch cables to DI boxes')}
+    <h3>Power at this spot</h3>
+    <p>Enter 0 sockets for unpowered gear. Leave unknown figures blank. Use input consumption from the label, never amplifier output.</p>
+    <div class="pair">${number('Mains sockets','sockets',item.sockets)}${number('Total input watts','watts',item.watts,'any')}</div>
+    ${field('Power supply, voltage and plug','supply',item.supply,'e.g. Band brings the adapter')}
+    ${field('Setup notes','details',item.details,'e.g. Stand height, dimensions or special requests')}`
+}
+function addSource(s='',data={}){
+  const line=document.createElement('fieldset')
+  line.className='inputLine'
+  line.innerHTML=`<div class="pair"><label>Source<input required maxlength="75" name="source" value="${esc(s)}" placeholder="Lead vocal"></label>
+    <label>Channel number<input maxlength="10" name="patch" value="${esc(data.patch)}" placeholder="Unassigned"></label>
+    <label>Mic, DI or cable<input maxlength="95" name="link" value="${esc(data.link)}" placeholder="e.g. SM58 with XLR"></label>
+    <label>Phantom power<select name="phantom">${Object.entries(phantom).map(([k,v])=>`<option value="${k}" ${k===data.phantom?'selected':''}>${v}</option>`).join('')}</select></label></div>
+    <button type="button">Remove input</button>`
+  line.querySelector('button').onclick=()=>line.remove()
+  $('sources').append(line)
+  return line
+}
+export function setupDetails(item){
+  if(isPerson(item)){
+    item.sounds.forEach((name,index)=>addSource(name,item.channels?.[index]))
+    $('newSource').onclick=()=>addSource().querySelector('input').focus()
+  }else{
+    const power=()=>{
+      $('watts').disabled=$('sockets').value==='0'
+      if($('watts').disabled)$('watts').value=''
+    }
+    $('sockets').oninput=power
+    power()
+    if($('preset'))$('preset').onclick=()=>{
+      for(const [k,v] of Object.entries(presets[item.kind]))if(gearKeys.includes(k))$(k).value=v
+      power()
+    }
+  }
+}
+export function saveDetails(item){
+  item.facing=Number($('facing').value)
+  if(isPerson(item)){
+    item.monitorNote=$('monitorNote').value.trim()
+    const lines=[...$('sources').children]
+    item.sounds=lines.map(l=>l.elements.source.value.trim())
+    item.channels=lines.map(l=>({patch:l.elements.patch.value.trim(),link:l.elements.link.value.trim(),phantom:l.elements.phantom.value}))
+  }else {
+    Object.assign(item,read(gearKeys))
+    if(item.kind==='custom')item.shape=$('shape').value
+  }
+}
+const showFields={contact:'Production contact or role',load:'Load-in time',check:'Soundcheck',set:'Set time and length',lighting:'Lighting requests',extra:'Access, setup or crew notes'}
+export function settings(b,custom,open,commit){
+  open('Show details',`<form id="settingsForm">${custom?field('Band name','bandName',b.name):`<h3>${esc(b.name)}</h3>`}
+    <p>Use a role or fictional name in the demo. These details appear on the printed rider.</p>
+    <div class="filetools"><button type="button" id="download">Save setup file</button>
+    ${custom?'<button type="button" id="loadFile">Open setup file</button><input type="file" accept=".json" hidden id="file">':''}</div>
+    <p id="fileInfo" role="status">Save this band to your device. Reopen it on your own stage. Nothing is uploaded.</p>
+    ${Object.entries(showFields).map(([key,label])=>field(label,key,b[key])).join('')}
+    <p>The Lexington prohibits strobes. Discuss filming and recording in advance.</p>
+    <button class="primary">Apply details</button></form>`)
+  function draft(){
+    return {...b, ...read(Object.keys(showFields)),name:custom?$('bandName').value.trim()||'My band':b.name}
+  }
+  $('download').onclick=()=>{
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(new Blob([encode(draft())],{type:'application/json'}))
+    a.download='backline-setup.json'
+    a.click()
+    setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+    $('fileInfo').textContent='Download requested. Apply details to update this stage too.'
+  }
+  if(custom){
+    const input=$('file')
+    $('loadFile').onclick=()=>input.click()
+    input.onchange=async()=>{
+      const f=input.files[0]
+      if(!f)return
+      try{
+        if(f.size>2000000)throw Error()
+        const setup=decode(await f.text())
+        if(!$('settingsForm')?.contains(input)||!input.closest('dialog').open)return
+        if(b.items.length&&!confirm('Replace this stage with the file? You can undo this.'))return
+        commit(()=>{for(const key of Object.keys(b))delete b[key]; Object.assign(b,setup)},'Setup loaded from this device.')
+      }catch{
+        if($('fileInfo'))$('fileInfo').textContent='Could not open that setup. Choose a Backline JSON file under 2 MB.'
+      }
+      input.value=''
+    }
+  }
+  $('settingsForm').onsubmit=e=>{
+    e.preventDefault()
+    commit(()=>Object.assign(b,draft()),'Show details updated.')
+  }
+}
+function table(head,rows){
+  if(!rows.length)return '<p>Nothing entered yet.</p>'
+  return `<div class="riderTable"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map((v,i)=>`<td data-label="${head[i]}">${esc(v||'—')}</td>`).join('')+'</tr>').join('')}</tbody></table></div>`
+}
+export function power(b){
+  const t=totals(b)
+  return `<h3>Power requests</h3><p>${t.sockets} sockets requested · ${Number(t.watts.toFixed(2))} W entered. Missing wattage for ${t.unrated} powered devices. Unknown socket counts for ${t.missing.length} devices.</p>
+    ${table(['Device','Position','Sockets','Input watts','Power supply'],[...t.requested,...t.missing].map(i=>[i.name,positionName(b,i),i.sockets||'Check',i.watts||'Check',i.supply]))}
+    <p>${supplyText} <a href="${source}" target="_blank" rel="noreferrer">Venue spec, page 2 ↗</a></p>`
+}
+export function inputs(b){
+  const {sources}=totals(b)
+  return `<h3>${sources.length} proposed sound inputs</h3><p>Each row is one signal for the sound desk. The engineer confirms patch numbers and phantom power.</p>`+
+    table(['Channel','Source','Player','Mic or cable','Phantom'],sources.map(s=>[s.patch,s.source,s.player,s.link,phantom[s.phantom]||'Check']))
+}
+export function monitors(b,label){
+  return `<h3>What each player hears</h3><p>${mixes(b).length} independent stage speaker mixes requested. The venue lists four. Confirm speaker placement separately.</p>`+
+    table(['Player','Listening setup','Preference'],b.items.filter(isPerson).map(i=>[i.name,label(b,i),i.monitorNote]))
+}
+export function rider(b,label){
+  const open=[...warnings(footprint(b.stage),b.items),...questions(b)]
+  const info=Object.entries(showFields).filter(([key])=>b[key])
+  return `<section class="bandPage"><h2>${esc(b.name)}</h2>
+    ${info.length?table(['Show details','Plan'],info.map(([k,t])=>[t,b[k]])):''}
+    ${open.length?'<h3>Questions for the band</h3><ul>'+open.map(q=>`<li>${esc(q)}</li>`).join('')+'</ul>':''}
+    ${layoutReport(b,table)}
+    ${table(['On stage','Position','Used by','Supply'],b.items.map((i,n)=>[n+1+'. '+i.name,positionName(b,i),b.items.find(p=>p.id===i.player)?.name,isPerson(i)?'Performer':owner[i.owner]]))}
+    <h3>Device specifications</h3>
+    ${table(['Device','Model','Substitution','Connection','Notes'],b.items.filter(i=>!isPerson(i)).map(i=>[i.name,i.model||'Confirm',specs[i.substitute||'unknown'],i.connection,[i.supply,i.details].filter(Boolean).join(' · ')]))}
+    ${inputs(b)}${monitors(b,label)}${power(b)}</section>`
+}
