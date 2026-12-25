@@ -28,7 +28,7 @@ Gear list shows one row per request. The same house candidate can appear once pe
 
 - [Hallmark](https://github.com/nutlope/hallmark) guided the new design and visual checks. An original guitar screenprint, the venue name and running order establish the show. The interface uses locally hosted Barlow and Inter.
 - [Astryx](https://github.com/meta/astryx) guided the navigation, item lists, side drawer and keyboard search pattern. The preview retains its existing browser modules. Arrow keys move the selected result, Enter opens it and Escape closes search.
-- [Hairline](https://github.com/lucasmarkes/hairline) informed the isometric stage thumbnails. They use actual deck outlines, a fixed hit area, one highlighted edge and a reduced-motion fallback. They are original SVGs.
+- [Hairline](https://github.com/lucasmarkes/hairline) informed the original stage thumbnails. The current picker uses overhead silhouettes with the same edges, orientation and audience placement as the rider. The large targets stay fixed while the preview changes.
 - “Design system” is interpreted as stage layout presets. Search covers both sample acts or the visitor’s own programme, never a mixture. Results match all terms, reward exact names and models, then partial words, aliases and nearby spellings. The active act wins otherwise similar matches. A result explains text relevance only. No technical equivalence or inventory availability is inferred.
 - The existing preview opens on the sample to demonstrate the decisions. New show keeps a separate local workspace. Custom programmes have one or two acts, one stage and a 15-minute target. Files live on the visitor’s device. A reload loses unsaved changes. Reopening a programme replaces the custom workspace after confirmation and starts a new local undo history.
 
@@ -45,11 +45,7 @@ The act-only PDF test also checks the extracted text for accidental exposure of 
 
 ## Repeat the local review
 
-Run the following from the project root. The browser checks need Chrome and playwright-core on the Node module path. The PDF isolation check uses pdftotext from Poppler. The local server runs in a separate terminal.
-
-```sh
-python3 -m http.server 4177 --bind 127.0.0.1 --directory preview
-```
+Run the following from the project root. The browser checks need Chrome and playwright-core on the Node module path. The PDF isolation check uses pdftotext from Poppler. Playwright reads the preview files directly through request interception. All browser checks run with the server stopped.
 
 ```sh
 python3 -B -m reference.preflight

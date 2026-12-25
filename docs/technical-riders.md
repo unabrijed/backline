@@ -43,7 +43,11 @@ The section builder supports up to 20 extra sections and a 60 × 60 m overall sp
 
 From the project root run `python3 -m http.server 4177 --bind 127.0.0.1 --directory preview` and open [the local preview](http://127.0.0.1:4177/). The self-hosted Three.js library is version 0.180.0.
 
-Open **Stage size**, pick **Runway + B**, and edit the two sections. Select **Apply layout**. In **Top**, drag a device onto the B-stage. Check its location under **All items** and in **Technical rider**. The rider uses letters for sections and numbers for people and equipment. Save the layout with **Show details → Save setup file**.
+Open **Stage plot → Stage setup**. Choose from 12 layouts. The front is always at the bottom. Dots indicate audience placement, yellow sections extend the main deck and violet sections are raised. The L shape adds one offset extension, the cross adds four arms, and the drum and twin riser layouts add platforms within the main deck. In the round keeps the rectangular deck and places the audience on all sides.
+
+Pick **Runway + B**, then select the runway or end platform on the diagram to edit it. **Customize** also provides the section list, exact measurements, audience and access notes. **Reset** restores the stage as it was when the editor opened. The preview warns if a removed section would move equipment to the main deck.
+
+Select **Apply layout**. In **Top**, drag a device onto the B-stage. Check its location under **All items** and in **Technical rider**. The rider uses letters for sections and numbers for people and equipment. Save the layout with **Show details → Save setup file**.
 
 ### Moving around the 3D stage
 

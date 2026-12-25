@@ -67,7 +67,7 @@ function commit(update,message,focusZone) {
 }
 function openPanel(title,html){
   $('dialog-title').textContent=title
-  dialog.classList.toggle('wide',title.includes('rider')||title.includes('Power')||title.includes('Sound')||title==='Stage size & layout')
+  dialog.classList.toggle('wide',title.includes('rider')||title.includes('Power')||title.includes('Sound')||title==='Stage setup')
   $('detail').innerHTML=html
   if(!dialog.open) dialog.showModal()
   else $('close').focus()

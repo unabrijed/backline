@@ -1,5 +1,5 @@
 import {people,gear,isPerson,presets,supplyGroup,decisions,places} from './model.mjs'
-import {templates,footprint} from './layout.mjs'
+import {templates,designs,footprint} from './layout.mjs'
 
 const aliases={
   'bass-amp':'bass amplifier combo', 'guitar-amp':'guitar amplifier combo',
@@ -60,9 +60,9 @@ export function search(query,acts,active){
         details:[places[i.zone],status,player,i.connection,i.details,i.monitorNote,...(i.sounds||[]).map(s=>s==='Bass cable to the sound desk'?'Bass DI '+s:s),...(i.channels||[]).flatMap(c=>[c.patch,c.link])].join(' '),hint:status})
     }
   }
-  for(const title of templates)rows.push({type:'Stage design',title,details:'layout template stage design system shape',action:'layout'})
+  for(const title of templates)rows.push({type:'Stage design',title,details:'layout template stage design system shape setup '+designs[title],hint:designs[title],action:'layout'})
   for(const [title,action,details] of [
-    ['Stage size','layout','venue dimensions deck riser'],['Show details','settings','contact time doors schedule load in soundcheck event'],
+    ['Stage setup','layout','size venue dimensions deck riser'],['Show details','settings','contact time doors schedule load in soundcheck event'],
     ['Packing list','pack','artist supply bring gear'],['Technical rider','brief','print pdf'],['Power requests','power','watts sockets electricity'],
     ['Sound inputs','inputs','input list patch channel audio'],['Monitor mixes','mixes','wedge speaker in ears monitoring monitor mix'],
     ['Guest saxophonist','guest','last two songs sax player'],['Open decisions','issues','review issues checks conflicts']]){

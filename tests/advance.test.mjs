@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {initial,changes,decisions,makeItem,mixSummary,removeItem,supplyGroup,totals} from '../preview/model.mjs'
 import {encodeProgramme,decodeProgramme} from '../preview/project.mjs'
+import {templates} from '../preview/layout.mjs'
 import {search} from '../preview/search.mjs'
 
 test('rank current equipment above the catalogue and explain aliases, typos and code spacing',()=>{
@@ -17,7 +18,7 @@ test('rank current equipment above the catalogue and explain aliases, typos and 
   assert.equal(find('changeover')[0].action,'changeover')
   assert.equal(find('input list')[0].action,'inputs')
   assert.equal(find('stage exceeds')[0].action,'layout')
-  assert.equal(find('design system').length,8)
+  assert.equal(find('design system').length,templates.length)
   assert.equal(find('runway')[0].action,'layout')
   assert.equal(find('impossible-gong-q873').length,0)
   assert.equal(search('changeover',{mine:A},'mine').length,0)

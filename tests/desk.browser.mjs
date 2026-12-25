@@ -1,4 +1,4 @@
-// Run with playwright-core on NODE_PATH and the preview server on port 4177.
+import {openPreview} from './open-preview.mjs'
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 import {mkdir,readFile} from 'node:fs/promises'
@@ -19,7 +19,7 @@ try{
     await p.fill('#query','SM 58')
     await p.keyboard.press('Enter')
   }
-  await p.goto('http://127.0.0.1:4177')
+  await openPreview(p)
   assert.equal(await p.locator('#gearRows .gearRow').count(),16)
   await click('.poster [data-do=details]')
   await p.fill('#event','Winter showcase')

@@ -7,7 +7,21 @@ export const edges={front:'Front',rear:'Back',left:'Audience left',right:'Audien
 export const overlay=p=>p.edge==='riser'||p.edge==='clear'
 export const fmt=n=>String(Math.round(n*100)/100)
 export const dimensions=p=>fmt(p.width)+' × '+fmt(p.depth)+' m'
-export const templates=['Rectangle','Apron','Thrust','Curved','Runway + B','Split front','Wings','In the round']
+export const designs={
+  Rectangle:'One open deck facing the audience',
+  Apron:'A full-width strip along the front',
+  Curved:'A rounded platform at the front',
+  Thrust:'A central extension into the crowd',
+  'Runway + B':'A catwalk to a second platform',
+  'Split front':'Two paths with a gap between',
+  Wings:'Extra space on both sides',
+  'L stage':'A long extension on audience left',
+  Cross:'Four arms around a central deck',
+  'Drum riser':'One raised platform at the back',
+  'Twin risers':'Two raised platforms for a band',
+  'In the round':'A rectangle with seats on all sides'
+}
+export const templates=Object.keys(designs)
 export function section(edge,width,depth,name,offset=0){
   return {id:crypto.randomUUID(),edge,width,depth,name,offset,forward:0,rise:edge==='riser'?.4:0,curve:false,parent:''}
 }
@@ -28,8 +42,35 @@ export function template(name,layout=standard){
   }
   if(name==='Split front')for(const side of [-1,1])add('front',round(w*.25),2.5,side<0?'Left thrust':'Right thrust',round(w*.35*side))
   if(name==='Wings')for(const side of ['left','right'])add(side,2,round(d*.75),edges[side]+' wing')
-  const audience=name==='In the round'?'all':['Runway + B','Thrust','Curved','Split front'].includes(name)?'three':'front'
+  if(name==='L stage'){
+    const width=round(w*.32)
+    add('front',width,round(d*.85),'Left extension',Math.round((width-w)*50)/100)
+  }
+  if(name==='Cross'){
+    for(const edge of ['front','rear'])add(edge,round(w*.46),Math.min(15,round(d*.55)),edge==='front'?'Front arm':'Rear arm')
+    for(const edge of ['left','right'])add(edge,Math.min(10,round(w*.34)),round(d*.52),edges[edge]+' arm')
+  }
+  if(name==='Drum riser'||name==='Twin risers'){
+    const depth=round(Math.min(d*.45,2.4))
+    for(const side of name==='Drum riser'?[0]:[-1,1]){
+      const label=side===0?'Drum riser':side<0?'Left riser':'Right riser'
+      const platform=add('riser',round(Math.min(w*(side ? .31 : .45),3)),depth,label,round(side*w*.26))
+      platform.forward=round((depth-d)/2+.15)
+    }
+  }
+  const audience=['In the round','Cross'].includes(name)?'all':['Runway + B','Thrust','Curved','Split front','L stage'].includes(name)?'three':'front'
   return {...layout,parts,audience}
+}
+// Recognise saved setups by geometry. Section IDs are local to a show.
+export function designName(stage){
+  const signature=parts=>JSON.stringify(parts.map(p=>[
+    p.edge,p.width,p.depth,p.name,p.offset,p.forward,p.rise,p.curve,parts.findIndex(q=>q.id===p.parent)
+  ]))
+  const actual=signature(stage.parts)
+  return templates.find(name=>{
+    const candidate=template(name,stage)
+    return candidate.audience===stage.audience&&signature(candidate.parts)===actual
+  })||''
 }
 const inside=(v,min,max)=>Number.isFinite(v)&&v>=min&&v<=max
 const requireValue=(ok,message)=>{if(!ok)throw Error(message)}

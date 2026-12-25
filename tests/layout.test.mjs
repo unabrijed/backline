@@ -2,8 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {initial,place,makeItem,point,changes} from '../preview/model.mjs'
 import {encode,decode} from '../preview/project.mjs'
-import {standard,sizes,section,templates,template,footprint,contains,localPoint,worldPoint} from '../preview/layout.mjs'
-import {positionName,warnings} from '../preview/layoutUI.js'
+import {standard,sizes,section,templates,template,designName,footprint,contains,localPoint,worldPoint} from '../preview/layout.mjs'
+import {positionName,warnings,designIcon,drawing} from '../preview/layoutUI.js'
 import {rider} from '../preview/rider.js'
 
 test('Every preset fits each default size and keeps placements on its own surface',()=>{
@@ -76,4 +76,24 @@ test('Changeover differentiates matching local positions on different platforms'
   assert.equal(changes(show).find(r=>r.item===a).action,'MOVE')
   place(b,[0,0,left.id])
   assert.equal(changes(show).find(r=>r.item===a).action,'KEEP')
+})
+
+test('The layout gallery, stage plan and restored file agree for all 12 shapes',()=>{
+  assert.equal(templates.length,12)
+  for(const [width,depth] of [...Object.values(sizes),[3,2],[40,30],[7.55,3.25]]){
+    const icons=new Set()
+    for(const name of templates){
+      const stage=template(name,{...standard,width,depth})
+      const copy=decode(encode({...initial().mine,stage}))
+      assert.equal(designName(copy.stage),name)
+      const icon=designIcon(name,stage)
+      const polygons=svg=>[...svg.matchAll(/<polygon points="([^"]+)"/g)].map(m=>m[1])
+      assert.deepEqual(polygons(icon),polygons(drawing(footprint(stage))))
+      icons.add(icon)
+    }
+    assert.equal(icons.size,templates.length)
+  }
+  const custom=template('Cross')
+  custom.parts[0].depth+=1
+  assert.equal(designName(custom),'')
 })

@@ -1,4 +1,4 @@
-// Start the preview server on port 4177 and run with playwright-core on NODE_PATH.
+import {openPreview} from './open-preview.mjs'
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
 import {createRequire} from 'node:module'
@@ -20,7 +20,7 @@ try{
     await p.keyboard.press('Control+k')
     await p.fill('#query',q)
   }
-  await p.goto('http://127.0.0.1:4177')
+  await openPreview(p)
   await click('#sections [data-page=stage]')
   await p.waitForSelector('#scene canvas')
   await query('Rumbel 800')
