@@ -4,8 +4,8 @@ const $=id=>document.getElementById(id)
 let scene, camera='Stage', layer='People', fallback=false
 let api
 const guide=matchMedia('(pointer: coarse)').matches
-  ?'Drag empty space to orbit · Drag items to move · Use two fingers to pan or zoom'
-  :'Drag empty space to orbit · Drag items to move · Shift-drag to pan · Scroll to zoom'
+  ?'Drag empty space to orbit / Drag items to move / Use two fingers to pan or zoom'
+  :'Drag empty space to orbit / Drag items to move / Shift-drag to pan / Scroll to zoom'
 const views=['Stage','Front','Back','Left','Right','Top','Audience','Plot']
 const targetName=p=>location(footprint(api.current().stage),p,places[zoneAt(p)].toLowerCase())
 function switcher(id,options,selected){
@@ -26,11 +26,11 @@ function refresh(){
   if(!flat)scene?.sync(band)
   const t=totals(band)
   $('overview').innerHTML=[
-    ['inputs',t.sources.length,'Sound inputs'],['mixes',mixes(band).length+' / 4','Speaker mixes'],
+    ['inputs',t.sources.length,'Sound inputs'],['mixes',mixes(band).length+' / 4','Monitor mixes'],
     ['power',t.sockets,'Sockets requested'],['gear',band.items.filter(i=>!isPerson(i)).length,'Gear items']
-  ].map(([id,n,text])=>`<button data-report="${id}"><strong>${n}</strong><span>${text} ↗</span></button>`).join('')
+  ].map(([id,n,text])=>`<button data-report="${id}"><strong>${n}</strong><span>${text}</span></button>`).join('')
   if(layer==='Power'&&!flat){
-    $('overview').insertAdjacentHTML('beforeend',`<p>${t.watts} W entered · ${t.unrated} missing ratings · ${t.missing.length} devices with unknown socket needs. Venue confirmation required.</p>`)
+    $('overview').insertAdjacentHTML('beforeend',`<p>${t.watts} W entered / ${t.unrated} missing ratings / ${t.missing.length} devices with unknown socket needs. Venue confirmation required.</p>`)
   }
 }
 function hint(msg){document.querySelector('.hint').textContent=msg}

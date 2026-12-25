@@ -137,9 +137,13 @@ export function createScene(el,events){
       tag.classList.toggle('highlight',item.id===hover)
       const tw=tag.offsetWidth/2+3
       const x=Math.max(tw,Math.min(w-tw,(1+pos.x)*w/2)), y0=Math.round((1-pos.y)*h/2+(elevation>73?22:-13))
-      let y=Math.max(14,Math.min(h-16,y0))
-      for(let i=0;i<10&&placed.some(p=>Math.abs(p.x-x)<p.tw+tw&&Math.abs(p.y-y)<23);i++)y=y0+(i%2?-1:1)*23*(1+Math.floor(i/2))
-      tag.style.transform='translate3d('+Math.round(x-tw+3)+'px,'+Math.round(Math.max(13,Math.min(h-15,y))-tag.offsetHeight/2)+'px,0)'
+      const pitch=tag.offsetHeight+2
+      const valid=y=>clamp(y,pitch/2,h-pitch/2)
+      let y=valid(y0)
+      for(let i=0;i<12&&placed.some(p=>Math.abs(p.x-x)<p.tw+tw&&Math.abs(p.y-y)<pitch);i++){
+        y=valid(y0+(i%2?-1:1)*pitch*(1+Math.floor(i/2)))
+      }
+      tag.style.transform='translate3d('+Math.round(x-tw+3)+'px,'+Math.round(y-tag.offsetHeight/2)+'px,0)'
       placed.push({x,y,tw})
     }
   }
@@ -236,11 +240,11 @@ export function createScene(el,events){
       Math.hypot(wDeck,dDeck)+.53+(around?2:0):wDeck+.88+(around&&top?5:0)
     const height=top?dDeck+(showCrowd?layout.audience==='all'?6.6:4.04:.62):
       side?2.87+wDeck*.375+dh:stage?
-      (showCrowd?3.86:3.10)+dDeck*.39+wDeck*.109+dh:
+      (showCrowd?4.15:3.10)+dDeck*.39+wDeck*.109+dh:
       audience?3.57+dDeck*.087+dh:3.79+dDeck*.26+dh
     const span=Math.max(width,ratio*height)/zoom
     const depth=front?(top||side?1.72:stage?.73:0):0
-    const target=V(plan.x,top?0:(audience?1.16:side&&showCrowd?.43:stage?.81:.95)+dh/2,plan.z+depth).add(offset)
+    const target=V(plan.x,top?0:(audience?1.16:side&&showCrowd?.43:stage?1.13:.95)+dh/2,plan.z+depth).add(offset)
     const distance=audience?Math.max(10,Math.hypot(wDeck,dDeck)):Math.max(22,Math.hypot(wDeck,dDeck)*1.2)
     pixelsToUnits=span/w
     if(audience){
@@ -271,6 +275,11 @@ export function createScene(el,events){
     free=false
     events.view(name)
     resize()
+    // A camera switch changes the hit targets. Commit labels and geometry
+    // together before the next pointer event can pick the previous view.
+    cancelAnimationFrame(frame)
+    frame=0
+    redraw()
   }
   function changeView(){
     if(!free)events.view('Free')

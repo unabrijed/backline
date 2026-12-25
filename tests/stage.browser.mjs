@@ -20,6 +20,7 @@ try{
   const read=s=>page.innerText(s)
   const check=async (s,re)=>assert.match(await read(s),re)
   await page.goto('http://127.0.0.1:4177')
+  await click('#sections [data-page=stage]')
   await page.waitForSelector('#scene canvas')
   await page.waitForSelector('.tag')
   await shot('concert')

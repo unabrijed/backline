@@ -75,6 +75,15 @@ export function makeItem(band,kind,zone=suggest(band,kind),custom='') {
   return {id,kind,name,zone,...(kind==='custom'?{shape:'case'}:{}),...(Object.hasOwn(people,kind)
     ? {mix:'unknown',sounds:[]} : {owner:'unknown',candidate:id})}
 }
+export const parts=['snare','cymbals','pedal']
+export const hasHouseKit=b=>b.items.some(i=>i.kind==='shells'&&i.owner==='venue')
+export const unresolved=(b,i)=>i.owner==='unknown'||(parts.includes(i.kind)&&i.owner==='venue'&&hasHouseKit(b))
+export const supplyGroup=(b,i)=>unresolved(b,i)?'Decide':i.owner==='band'?'Bring':'Ask venue'
+export const mixCount=(b,final=false)=>mixes({items:b.items.filter(i=>final||!i.guest)}).length
+export function mixSummary(b){
+  const base=mixCount(b), end=mixCount(b,true)
+  return base===end?String(base):base+' main set, '+end+' last two songs'
+}
 // A house item can stay only when both bands requested the same candidate.
 export function changes({A,B}) {
   const rows = []
@@ -83,26 +92,36 @@ export function changes({A,B}) {
     const match = [...incoming].find(b=>item.owner==='venue' && b.owner==='venue' &&
       item.candidate.startsWith('house-') && (item.model || '')===(b.model || '') && item.candidate===b.candidate)
     const action = match ? (match.section===item.section&&match.zone===item.zone && point(match).slice(0,2).every((v,i)=>Math.abs(v-point(item)[i])<.02) ? 'KEEP':'MOVE') :
-      item.owner==='unknown' ? 'REVIEW':'REMOVE'
+      unresolved(A,item) ? 'REVIEW':'REMOVE'
     if(match) incoming.delete(match)
     rows.push({action,item,match,band:A.name,start:item.zone,end:match?.zone})
   }
-  for(const item of incoming) rows.push({action:item.owner==='unknown'?'REVIEW':'ADD',item,band:B.name,end:item.zone})
+  for(const item of incoming) rows.push({action:unresolved(B,item)?'REVIEW':'ADD',item,band:B.name,end:item.zone})
   return rows
 }
-export function questions(band) {
-  const open = []
-  if(mixes(band).length>4) open.push('Who can share what they hear on stage? The venue offers four separate sound mixes.')
-  const missing = band.items.filter(i=>i.owner==='unknown').map(i=>i.name)
-  if(missing.length) open.push('Who will bring '+missing.join(', ')+'?')
-  if(band.items.some(i=>i.kind==='shells' && i.owner==='venue')){
-    const needed = ['snare','cymbals','pedal'].filter(k=>!band.items.some(i=>i.kind===k))
-    if(needed.length) open.push('The drummer needs to supply these parts with the venue kit. '+needed.map(k=>gear[k]).join(', ')+'.')
+export function decisions(b){
+  const result=[]
+  const add=(role,title,why,action,item)=>result.push({role,title,why,action,item})
+  const end=mixCount(b,true)
+  if(end>4) add(b.keepMix?'Engineer':'Artist',end+' mixes, 4 listed'+(mixCount(b)<=4?' for the last two songs':''),
+    b.keepMix?'Keep independent mixes. Engineer to review the limit.':'Share only with consent or keep the request for review.','mix')
+  if(hasHouseKit(b))for(const kind of parts)if(!b.items.some(i=>i.kind===kind)){
+    add('Drummer','Missing '+gear[kind].toLowerCase(),'The drummer supplies this with the house kit.','missing', {kind})
   }
-  const pending = band.items.filter(i=>i.mix==='unknown').map(i=>i.name)
-  if(pending.length) open.push('How will '+pending.join(', ')+' hear themselves on stage?')
-  return open
+  for(const i of b.items){
+    if(unresolved(b,i)){
+      const part=hasHouseKit(b)&&parts.includes(i.kind)
+      add(i.declined?'Production':part?'Drummer':'Artist',i.name+' supply',
+        i.declined?'Artist cannot bring it. Check rental or another source. Nothing ordered.':
+        part?(i.kind==='cymbals'?'The house kit lists stands only. ':'')+'The drummer must supply this part.':'Who will bring '+i.name+'?', 'supply',i)
+    }
+    if(i.guest&&!i.noInput&&(!i.sounds?.length||i.sounds.some((_,j)=>!i.channels?.[j]?.link))) add('Audio','Guest connection','Confirm mic or cable for the last two songs.','edit',i)
+    if(isPerson(i)&&!i.guest&&!i.noInput&&!i.sounds.length)add('Audio',i.name+' inputs','Confirm sources or specify that no input is needed.','edit',i)
+    if(i.mix==='unknown')add('Artist',i.name+' monitoring','Choose a mix, in-ears or no speaker.','edit',i)
+  }
+  return result
 }
+export const questions=b=>decisions(b).map(d=>d.role+' / '+d.title+'. '+d.why)
 
 // Positions are illustrative drawing coordinates. Do not use them to calculate clearances.
 const offset = {
@@ -128,6 +147,12 @@ export function moveToZone(item,zone){
   if(!zones.includes(zone)) throw Error('Unknown zone')
   if(zone!==item.zone||item.section){delete item.section;delete item.point;item.zone=zone}
 }
+export function sourceLabel(i,index){
+  const name=i.sounds[index]
+  if(!i.guest)return name
+  const base=name==='Sax (pending)'?'Sax':name
+  return base+(i.channels?.[index]?.link?'':' (pending)')
+}
 export function totals(b){
   const kit=b.items.filter(i=>!isPerson(i))
   const requested=kit.filter(i=>Number(i.sockets)>0)
@@ -138,7 +163,7 @@ export function totals(b){
     watts:requested.reduce((n,i)=>n+Number(i.watts||0),0),
     unrated:requested.filter(i=>!i.watts).length,
     sources:b.items.filter(isPerson).flatMap(i=>i.sounds.map((source,index)=>({
-      player:i.name,source,zone:i.zone,...i.channels?.[index]
+      player:i.name+(i.guest?' (last two songs)':''),source:sourceLabel(i,index),zone:i.zone,...i.channels?.[index]
     })))
   }
 }

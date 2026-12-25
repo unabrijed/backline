@@ -14,7 +14,8 @@ export function decode(json){
   const stage=band.stage===undefined?structuredClone(standard):band.stage
   const plan=footprint(stage)
   const result={name:text(band.name,150),stage,items:[]}
-  for(const key of ['contact','load','check','set','lighting','extra'])if(band[key])result[key]=text(band[key])
+  for(const key of ['event','date','doors','contact','load','check','set','lighting','extra'])if(band[key])result[key]=text(band[key])
+  if(band.keepMix===true) result.keepMix=true
   const ids=new Map(), mixes=new Map()
   for(const i of band.items){
     check(!ids.has(text(i.id)))
@@ -38,11 +39,13 @@ export function decode(json){
       item.facing=i.facing
     }
     if(Object.hasOwn(people,item.kind)){
+      if(i.guest===true)item.guest=true
       const id=text(i.mix)
       if(!mixes.has(id))mixes.set(id,['unknown','none','ears'].includes(id)?id:crypto.randomUUID())
       item.mix=mixes.get(id)
       item.monitorNote=text(i.monitorNote||'')
       check(Array.isArray(i.sounds)&&i.sounds.length<=128)
+      if(i.noInput===true&&i.sounds.length===0)item.noInput=true
       item.sounds=i.sounds.map(s=>text(s,75))
       item.channels=item.sounds.map((_,j)=>{
         const info=i.channels?.[j]||{}
@@ -54,6 +57,7 @@ export function decode(json){
         check(Object.hasOwn(instrumentShapes,text(i.shape)))
         item.shape=i.shape
       }
+      if(i.declined===true&&i.owner==='unknown')item.declined=true
       item.owner=i.owner
       item.candidate=item.id
       if(i.player)item.player=ids.get(i.player)
@@ -69,4 +73,25 @@ export function decode(json){
   }
   for(const i of result.items)if(i.player)check(result.items.some(p=>p.id===i.player&&isPerson(p)))
   return result
+}
+
+// Each one-act file carries a copy of the same programme heading.
+export function heading(b){
+  return {event:b.event||'',date:b.date||'',doors:b.doors||''}
+}
+
+// A programme export always contains both custom acts. One-band exports
+// remain independent so an artist never has to receive the other rider.
+export function encodeProgramme({A,B}){
+  return JSON.stringify({format:'backline-programme-v1',acts:[A,B]},null,2)
+}
+export function decodeProgramme(json){
+  const {format,acts}=JSON.parse(json)
+  check(format==='backline-programme-v1'&&Array.isArray(acts)&&acts.length===2)
+  const [A,B]=acts.map(b=>decode(encode(b)))
+  check(JSON.stringify(A.stage)===JSON.stringify(B.stage))
+  B.stage=A.stage
+  // Older files sometimes stored event fields on just one act.
+  for(const key of Object.keys(heading(A)))A[key]=B[key]=A[key]||B[key]||''
+  return {A,B}
 }

@@ -10,3 +10,5 @@ Start with an empty stage, “Who’s playing tonight?”, a **Describe your lin
 - Use the [worked brief](../examples/advance.md) to compare decisions and responsibilities. Keep the output as an unsaved draft unless the project supports verified, isolated records and the visitor confirms a save.
 
 The [venue hire page](https://thelexington.co.uk/#venue-hire) links the [technical PDF](https://thelexington.co.uk/pdfs/Lexington%20Tech%20Spec%20v2.92.pdf). The file name says v2.92 and the cover reads version 2.9, February 2025. Page 2 lists four wedge mixes. Page 3 assigns snare, cymbals and pedal to the drummer. The packaged snapshot dates from 19 December 2026. These rules were rechecked on 20 December 2026. House availability remains unconfirmed.
+
+The [design review](../docs/design-review.md) describes the local interaction tests for programme search, decisions, packing and the artist-only rider. Use these as acceptance criteria when implementing the native workspace. The local browser preview and its file format are independent of Agentplace storage. Check the actual private project and Luna runtime before making any hosted claims.

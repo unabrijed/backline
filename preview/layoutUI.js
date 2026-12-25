@@ -89,6 +89,20 @@ function numeric(label,key,value,min,max,optional=false){
   return `<label>${label}<input type="number" inputmode="decimal" id="${key}" min="${min}" max="${max}" step="0.01" value="${value??''}" ${optional?'placeholder="Unknown"':'required'}></label>`
 }
 const options=(values,current)=>Object.entries(values).map(([k,v])=>`<option value="${esc(k)}" ${current===k?'selected':''}>${esc(v)}</option>`).join('')
+// Draw each preset from its deck outlines. The button stays still while
+// hover and keyboard focus bring the upper edge forward.
+export function designIcon(name){
+  const plan=footprint(template(name))
+  const scale=78/(plan.width+plan.depth)
+  const project=([x,z])=>[44+scale*(x-plan.x-z+plan.z),26+.5*scale*(x-plan.x+z-plan.z)]
+  const faces=plan.decks.map(d=>{
+    const poly=outline(d).map(([x,z])=>project([x+d.x,z+d.z]))
+    const pts=poly.map(p=>p.join(',')).join(' ')
+    return `<polygon points="${pts}" transform="translate(0 4)"/><polygon class="rim" points="${pts}"/>`
+  }).join('')
+  const audience=plan.audience==='all'?'<ellipse cx="44" cy="28" rx="42" ry="25" stroke-dasharray="1 4" fill="none"/>':''
+  return `<svg viewBox="0 0 88 56" aria-hidden="true" class="designIcon">${audience}${faces}</svg>`
+}
 export function editLayout(bands,open,apply){
   let draft=structuredClone(bands[0].stage||standard),selected='',preset=''
   const allItems=bands.flatMap(b=>b.items)
@@ -106,7 +120,7 @@ export function editLayout(bands,open,apply){
     <h3>Main deck</h3>
     <div class="sizeOptions">${Object.entries(sizes).map(([key,[w,d]])=>`<button type="button" data-size="${key}">${key}<small>${w} × ${d}</small></button>`).join('')}</div>
     ${mainFields()}
-    <h3>Layout presets</h3><div class="layoutTemplates">${templates.map(name=>`<button type="button" data-template="${name}">${drawing(footprint(template(name)),[],null,true)}${name}</button>`).join('')}</div>
+    <h3>Layout presets</h3><div class="layoutTemplates">${templates.map(name=>`<button type="button" data-template="${name}">${designIcon(name)}${name}</button>`).join('')}</div>
     <p>Presets replace extra sections. Add or edit individual sections below.</p>
     <div class="layoutAdd"><select id="newSection" aria-label="Section type">${options({...edges,curve:'Curved front'},'front')}</select><button type="button" id="extraSection">＋ Section</button></div>
     <div id="sectionFields"></div>
