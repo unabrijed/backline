@@ -73,6 +73,7 @@ main{padding:12px 0 32px;min-height:75vh}
 .poster>img{position:absolute;z-index:-1;right:-4%;height:100%;width:67%;object-fit:cover;object-position:center 49%;mix-blend-mode:multiply}
 .poster>div{width:46%}
 .poster h1{font:700 clamp(54px,5.6vw,92px)/.98 var(--display);letter-spacing:-.03em}
+.poster p{margin-top:12px;max-width:38ch;color:var(--ink);font-size:clamp(13px,1.15vw,17px);line-height:1.4;font-weight:500;text-wrap:pretty}
 .facts{margin-top:16px;gap:16px;flex-wrap:wrap;font-size:13px;font-weight:560}
 .facts span{gap:8px;overflow-wrap:anywhere}
 .facts svg:not(.art){width:16px;height:16px}

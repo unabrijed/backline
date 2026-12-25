@@ -1,8 +1,10 @@
-# Two bands, one stage
+# Two bands. One stage. Fifteen minutes between sets.
 
 *Teaching draft for Backline. The Agentplace build and publication steps still need verification.*
 
-A stage plot shows a drum kit for both bands. The first drummer packs up the cymbals. The next drummer expects the venue to provide them. What should a production coordinator ask before the show?
+Backline helps concert organisers and artists agree on what goes on stage, who brings it and what changes between sets.
+
+Both stage plots show a drum kit. The first drummer packs up the cymbals. The next drummer expects the venue to provide them. In this walkthrough, we’ll catch that gap before soundcheck and follow one answer through the artist’s packing list and the crew’s changeover plan.
 
 ## Connect the authoring client
 
@@ -28,7 +30,7 @@ Put the audience below the plot. Downstage right appears on the reader's left. F
 ## Try three changes
 
 1. Say “Our bassist and drummer can share.” Assign both people to M3. Count M1, M2, M3 and M5 once each. Five musicians still need coverage. On a fresh sample, decline sharing instead and keep the fifth mix open for the engineer.
-2. Say “We'll bring our cymbals.” The second band's unresolved item becomes an addition. The first drummer still takes their own set away.
+2. Say “We'll bring our cymbals.” Check that After Midnight’s packing list puts cymbals under Bring. The crew’s changeover should show the first drummer taking a set away and the second drummer bringing one on.
 3. Add a guest saxophonist for the last two songs. Leave the mic and monitoring undecided. If the guest requests a separate mix, flag five groups for those songs only.
 
 Compare the [before and after briefs](../examples/advance.md). Keep the remaining questions visible, assign a person to answer each and label the 15 minutes as a target.

@@ -2,7 +2,9 @@
 
 Use [luna.txt](luna.txt) as a starting point for the agent’s behaviour. Adapt the instructions to the controls available in the selected Agentplace project. Use [sample.json](sample.json) as data for the sample show. These files do not assume a particular import interface.
 
-Start with an empty stage, “Who’s playing tonight?”, a **Describe your lineup** field and an **Explore sample show** action. Only the sample action loads the two fictional acts. Ask before replacing a visitor’s existing plan.
+Introduce Backline with “See who brings what, spot missing gear and plan the changeover.” Start with an empty stage, “Who’s playing tonight?”, a **Describe your lineup** field and an **Explore sample show** action. Only the sample action loads the two fictional acts. Ask before replacing a visitor’s existing plan.
+
+Use “Two bands. One stage. Fifteen minutes between sets.” for the sample. Make the problem concrete by asking who brings cymbals for the second set. The first drummer takes theirs away and the venue lists stands. Once the incoming drummer agrees to bring a set, reflect that answer in the packing list and the crew’s changeover.
 
 - Each session gets its own working copy. Start on act A at revision zero. Keep the venue profile separate from the artist’s rider text.
 - The rider records statements. Positions, candidate gear and source lists are editable proposals. An absent patch number stays unknown. Treat the sample’s later sax edit as a visitor decision.

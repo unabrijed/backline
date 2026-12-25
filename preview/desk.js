@@ -64,10 +64,11 @@ function poster({acts,custom,key}){
   return `<section class="poster">
     <img src="soundcheck.png" alt="" fetchpriority="high">
     <div><h1>${escape(title)}</h1>
+    ${custom?'':'<p>See who brings what, spot missing gear and plan the changeover.</p>'}
     <div class="facts"><span>${icon('pin')}${b.event?'The Lexington, London':'London, UK'}</span>
     ${b.date?`<span>${icon('calendar')}${escape(b.date)}</span>`:''}
     <span>${icon('people')}${sentence(Object.keys(acts).length,'act')}</span>
-    ${acts.B?'<span>'+icon('time')+'15 min changeover</span>':''}</div>
+    ${acts.B?'<span>'+icon('time')+'15 min target</span>':''}</div>
     <button data-do="details" class="inkButton">${icon('edit')} Show details</button></div>
   </section>`
 }
@@ -87,7 +88,10 @@ function order({acts,custom}){
 function calls({tasks,acts},compact){
   return `<section class="calls">${compact?`<div class="sectionLine"><h2>Needs review <span class="badge">${tasks.length}</span></h2>${button('review','View all')}</div>`:''}
     ${tasks.slice(0,compact?3:undefined).map((d,i)=>{
-      const title=d.action==='mix'?d.title.replace('mixes','monitor mixes'):d.title
+      let title=d.action==='mix'?d.title.replace('mixes','monitor mixes'):d.title
+      if(d.action==='supply'&&d.item.kind==='cymbals'&&d.item.name==='Cymbals'){
+        title=d.item.declined?'Find another source for cymbals':'Who brings the cymbals?'
+      }
       const symbol=d.action==='mix'?'sound':d.action==='layout'?'size':d.item?.kind==='cymbals'?'drum':'gear'
       return `<button class="call" data-task="${i}"><span class="stamp ${symbol}">${icon(symbol)}</span><span>
       <strong>${escape(title)}</strong><em>${escape(d.key?acts[d.key].name:'Shared stage')} / ${escape(d.role)}</em>

@@ -2,9 +2,9 @@
 
 **Two bands. One stage. Fifteen minutes between sets.**
 
-The first drummer takes their cymbals home. The second drummer expects the house kit to include them. Both stage plots show a drum kit. Who brings the cymbals?
+Backline helps concert organisers and artists agree on what goes on stage, who brings it and what changes between sets. It flags missing gear and conflicting requests before anyone arrives at the venue.
 
-Backline helps musicians prepare a technical plan for a show. It compares what each band needs with what the venue lists, then puts unresolved decisions at the top of a [production brief](../examples/advance.md).
+Both bands request the house drum kit. The first drummer takes their cymbals home. The venue lists three stands. **Who brings cymbals for the second set?** Backline puts that question and the person who can answer it at the top of the [production brief](../examples/advance.md).
 
 ![After Midnight on stage with five requested mixes, four listed, and cymbals still to confirm](../assets/B-1440.svg)
 
